@@ -3,7 +3,9 @@
 
 \input{header/hsrColors}
 
-\usepackage[plainpages=false,pdfpagelabels]{hyperref}
+\makeatletter
+\@ifpackageloaded{hyperref}{}{\usepackage[plainpages=false,pdfpagelabels]{hyperref}}
+\makeatother
 \hypersetup{
   pdfstartview={FitH}, % fits the width of the page to the window
   pdfauthor={\Author},

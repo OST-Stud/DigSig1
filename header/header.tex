@@ -11,6 +11,12 @@
 \newcommand{\Title}{\@Title}
 \newcommand{\Author}{\@Author}
 \newcommand{\Date}{\@Date}
+% Tolerant defaults: documents using the old \titleinfo/\authorinfo
+% convention (or none at all) must not make the page head die with
+% "No \title given"; an explicit \title/\author call still wins because it
+% (re)defines \@title/\@author afterwards.
+\def\@title{\ifdefined\titleinfo\titleinfo\fi}
+\def\@author{\ifdefined\authorinfo\authorinfo\fi}
 \AtBeginDocument{%
   \let\@Title\@title
   \let\@Author\@author
@@ -42,10 +48,11 @@
 %%%%%%%%%%%%%%%%%%%%%%%
 \usepackage[utf8]{inputenc} % UTF-8 unterstützung
 \usepackage[english, ngerman]{babel} % Silbentrennung
-\usepackage[automark]{scrpage2} % Header und Footer
+%\usepackage[automark]{scrpage2} % Header und Footer
+\usepackage[automark]{scrlayer-scrpage} %Ersatz für scrpage2 welches veraltet ist
 \usepackage{tabularx}
 
 % Für Abbildungen mit mehreren kleinen Bilder
 % Doku: http://www.ctan.org/tex-archive/macros/latex/contrib/caption/
-\usepackage{caption}
+\usepackage[justification=centering]{caption}
 \usepackage{subcaption}
